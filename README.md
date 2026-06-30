@@ -70,7 +70,7 @@ Ensure you have Node.js (version 18.x or later) installed on your system.
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/trackme.git
+   git clone https://github.com/FawadAliKhan1896/trackme.git
    cd trackme
    ```
 
