@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  priority    String    @default("medium")
+  category    String    @default("general")
+  status      String    @default("pending")
+  dueDate     String?
+  dueTime     String?
+  isRecurring Boolean   @default(false)
+  recurType   String?
+  order       Int       @default(0)
+  subtasks    String?   // JSON string: [{id, title, completed}]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  completedAt DateTime?
+}
+
+model Goal {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  category    String   @default("personal")
+  progress    Int      @default(0)
+  targetDate  String?
+  status      String   @default("not_started")
+  keyResults  String?  // JSON string: [{id, title, completed}]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TimerSession {
+  id        String   @id @default(cuid())
+  activity  String
+  category  String   @default("general")
+  duration  Int      // seconds
+  startedAt String
+  endedAt   String
+  createdAt DateTime @default(now())
+}
+
+model Milestone {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  deadline    String?
+  goalId      String?
+  status      String    @default("pending")
+  priority    String    @default("medium")
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+}
+
+model Achievement {
+  id         String   @id @default(cuid())
+  key        String   @unique
+  unlockedAt DateTime @default(now())
+}
+
+model UserStats {
+  id               String @id @default("default")
+  totalXP          Int    @default(0)
+  level            Int    @default(1)
+  currentStreak    Int    @default(0)
+  longestStreak    Int    @default(0)
+  lastActiveDate   String?
+  totalTasksDone   Int    @default(0)
+  totalTimeTracked Int    @default(0)
+}
+
+model DailyLog {
+  id             String   @id @default(cuid())
+  date           String   @unique
+  tasksCreated   Int      @default(0)
+  tasksCompleted Int      @default(0)
+  timeTracked    Int      @default(0)
+  createdAt      DateTime @default(now())
+}
